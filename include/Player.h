@@ -1,7 +1,8 @@
 #pragma once
 
 #include <string>
-// #include <map>
+#include <map>
+
 class Enemy;
 
 class Player {
@@ -14,7 +15,7 @@ private:
     int attackDmg;
     int minDmg;
     int maxDmg;
-    //std::map<items, int> inventory;   healing 1 & 2 (5-10, 15-25) dmg (1.05, 1.1), ...
+    std::map<std::string, int> inventory;  //healing 1 & 2 (5-10, 15-25) dmg (1.05, 1.1), ...
     Enemy* enemy;
 
 public:
@@ -30,4 +31,5 @@ public:
     int& getDmg();
     int& getMinDmg();
     int& getMaxDmg();
+    void getInventory();
 };

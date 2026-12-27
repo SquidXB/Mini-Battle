@@ -2,7 +2,8 @@
 #include <iostream>
 
 Player::Player(const std::string name)
-    : name(name), health(100), maxHealth(100), minDmg(5), maxDmg(20), level(1), xp(0), attackDmg(5) {
+    : name(name), health(100), maxHealth(100), minDmg(5), maxDmg(20), level(1), xp(0), attackDmg(5), 
+    inventory({{"Health I", 0}, {"Health II", 2}, {"Strength I", 1}, {"Strength II", 0}}) {
         // std::cout << name << " created!" << std::endl;
     }
 
@@ -44,4 +45,18 @@ int& Player::getMinDmg() {
 
 int& Player::getMaxDmg() {
     return maxDmg;
+}
+
+void Player::getInventory() {
+    for (auto const& p : inventory) {
+        if (p.second == 0) {
+            continue;
+        }
+        else if (p.second == 1) {
+            std::cout << p.first << std::endl;
+        }
+        else {
+            std::cout << p.first << " x " << p.second << std::endl;
+        }
+    }
 }
