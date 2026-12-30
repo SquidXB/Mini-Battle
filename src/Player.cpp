@@ -47,7 +47,11 @@ int& Player::getMaxDmg() {
     return maxDmg;
 }
 
-void Player::getInventory() {
+std::map<std::string, int>& Player::getInventory() {
+    return inventory;
+}
+
+void Player::inventoryContents() {
     for (auto const& p : inventory) {
         if (p.second == 0) {
             continue;

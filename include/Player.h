@@ -31,5 +31,6 @@ public:
     int& getDmg();
     int& getMinDmg();
     int& getMaxDmg();
-    void getInventory();
+    std::map<std::string, int>& getInventory();
+    void inventoryContents();
 };

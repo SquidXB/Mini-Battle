@@ -16,5 +16,4 @@ struct Battle {
     static void enemyTurn(Player* player, Enemy* enemy);
     static void enemyAttack(Player* player, Enemy* enemy);
     static void viewStats(Player* player, Enemy* enemy);
-
 };

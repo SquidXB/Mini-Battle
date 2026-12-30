@@ -7,9 +7,7 @@ Enemy::Enemy()
         // std::cout << name << " created!" << std::endl;
     }
 
-Enemy::~Enemy() {
-    std::cout << name << " has been defeated!" << std::endl;
-}
+Enemy::~Enemy() {}
 
 void Enemy::attack() {
     std::cout << "attacked player for " << attackDmg << "!" << std::endl;
@@ -38,13 +36,13 @@ std::string Enemy::generateDrop() {
         item = "Health I";
     }
     else if (num <= 65) {
-        item = "Damage I";
+        item = "Strength I";
     }
     else if (num <= 80) {
         item = "Health II";
     }
     else if (num <= 90) {
-        item = "Damage II";
+        item = "Strength II";
     }
     else if (num < 99) {
         item = name + "'s Skull";
