@@ -4,12 +4,16 @@
 #include "include/Battle.h"
 
 int main() {
+    char replay = 'y';
     Player p("Squid");
-    Enemy e;
-    Battle::runBattle(&p, &e);
-    std::string a;
-    std::cout << "Game Over. Would you like to play again?";
-    std::cin >> a;
+    while (replay == 'y') {
+        Enemy e;
+        Battle::runBattle(&p, &e);
+        e.~Enemy();
+        std::cout << "Game Over. Would you like to play again? (y/n) ";
+        std::cin >> replay;
+        p.getHealth() = p.getMaxHealth();
+    }
     return 0;  
 }
 
@@ -51,5 +55,4 @@ Save player stats to a file?
 
 On start:
 Battle runs intro, (creates enemy ptr/ref) displays stats & options
-
 */

@@ -100,7 +100,7 @@ void Battle::enemyAttack(Player* player, Enemy* enemy) {
 }
 
 void Battle::runBattle(Player* player, Enemy* enemy) {
-    maxRange = player->getLevel() > 20 ? 5 : (player->getLevel() / 5) + 1; 
+    maxRange = player->getLevel() > 20 ? 5 : (player->getLevel() / 5) + 1;
     std::cout << "Battle has begun!" << std::endl;
     while (((player->getHealth() > 0) && (enemy->getHealth()) > 0) && choice != 4) {
         Battle::viewStats(player, enemy);
@@ -111,4 +111,28 @@ void Battle::runBattle(Player* player, Enemy* enemy) {
         }
     }
     std::cout << "Battle has ended!" << std::endl;
+    if (player->getHealth() <= 0) {
+        //Battle loss
+        std::cout << "You have perished.";
+    }
+    else {
+        //Battle win
+        std::cout << "You have defeated the " << enemy->getName() << "! " << std::endl;
+        std::pair<int, std::vector<std::string>> eDrops = enemy->dropLoot();    //Trying to add items to inv if exist, if not create & set to 1
+        std::cout << "You gained " << eDrops.first << " xp!" << std::endl;
+        player->getXp() += eDrops.first;
+        for (std::string s : eDrops.second) {
+            if (player->getInventory().find(s) != player->getInventory().end()) {
+                player->getInventory()[s]++;
+            }
+            else {
+                player->getInventory()[s] = 1;
+            }
+        }
+    }
 }
+/*
+    Add drops & exp - EnemyDrops()
+    Tell player if level up - utils/player checkLevelUp()
+    ask if run again? - alr in functionality
+    */
