@@ -45,9 +45,15 @@ void Battle::playerTurn(Player* player, Enemy* enemy) {
 }
 
 void Battle::playerAttack(Player* player, Enemy* enemy) {
-    int dmgDealt = ((player->getMinDmg() + (player->getLevel() / 5)) + Utils::randomNum(minRange, maxRange)) * player->getStrengthBonus();
+    double critBonus = 1;
+    Utils::randomNum(1, 100) <= player->getCritChance() ? critBonus = 1.75 : critBonus = 1;
+    int dmgDealt = (((player->getMinDmg() + (player->getLevel() / 5)) + Utils::randomNum(minRange, maxRange)) * player->getStrengthBonus()) * critBonus;
     enemy->getHealth() -= dmgDealt;
     player->getStrengthBonus() = 1.0;
+    if (critBonus > 1) {
+        std::cout << "Critical Hit!" << std::endl;
+    }
+    critBonus = 1;
     std::cout << "Attacked " << enemy->getName() << " for " << dmgDealt << " dmg!" << std::endl;
 }
 
@@ -166,7 +172,7 @@ void Battle::runBattle(Player* player, Enemy* enemy) {
     std::cout << "Battle has ended!" << std::endl;
     if (player->getHealth() <= 0) {
         //Battle loss
-        std::cout << "You have perished.";
+        std::cout << "You have perished." << std::endl;
     }
     else if (choice == 4) {}
     else {

@@ -47,6 +47,10 @@ int& Player::getMaxDmg() {
     return maxDmg;
 }
 
+int& Player::getCritChance() {
+    return critChance;
+}
+
 double& Player::getStrengthBonus() {
     return strengthBonus;
 }
