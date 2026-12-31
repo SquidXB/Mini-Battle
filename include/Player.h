@@ -15,6 +15,7 @@ private:
     int attackDmg;
     int minDmg;
     int maxDmg;
+    double strengthBonus; //For strength potions
     std::map<std::string, int> inventory;  //healing 1 & 2 (5-10, 15-25) dmg (1.05, 1.1), ...
     Enemy* enemy;
 
@@ -31,6 +32,7 @@ public:
     int& getDmg();
     int& getMinDmg();
     int& getMaxDmg();
+    double& getStrengthBonus();
     std::map<std::string, int>& getInventory();
     void inventoryContents();
 };

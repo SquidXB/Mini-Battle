@@ -12,7 +12,9 @@ struct Battle {
     static void runBattle(Player* player, Enemy* enemy);
     static void playerTurn(Player* player, Enemy* enemy);
     static void playerAttack(Player* player, Enemy* enemy);
-    static void playerHeal(Player* player);
+    static void playerUsePotion(Player* player, Enemy* enemy);
+    static void playerHeal(Player* player, std::string& potion);
+    static void playerStrength(Player* player, std::string& potion);
     static void enemyTurn(Player* player, Enemy* enemy);
     static void enemyAttack(Player* player, Enemy* enemy);
     static void viewStats(Player* player, Enemy* enemy);
