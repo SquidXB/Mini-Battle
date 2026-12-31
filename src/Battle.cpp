@@ -153,6 +153,7 @@ void Battle::enemyAttack(Player* player, Enemy* enemy) {
 
 void Battle::runBattle(Player* player, Enemy* enemy) {
     maxRange = player->getLevel() > 20 ? 5 : (player->getLevel() / 5) + 1;
+    choice = 0;
     std::cout << "Battle has begun!" << std::endl;
     while (((player->getHealth() > 0) && (enemy->getHealth()) > 0) && choice != 4) {
         Battle::viewStats(player, enemy);
@@ -167,6 +168,7 @@ void Battle::runBattle(Player* player, Enemy* enemy) {
         //Battle loss
         std::cout << "You have perished.";
     }
+    else if (choice == 4) {}
     else {
         //Battle win
         std::cout << "You have defeated the " << enemy->getName() << "! " << std::endl;
