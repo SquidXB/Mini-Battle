@@ -3,7 +3,7 @@
 #include <iostream>
 
 Enemy::Enemy()
-    : name("Enemy"), health(100), maxHealth(100), attackDmg(5) {  //Health & Dmg will depend on type
+    : name("Enemy"), health(80), maxHealth(80), attackDmg(5) {  //Health & Dmg will depend on type
         // std::cout << name << " created!" << std::endl;
     }
 

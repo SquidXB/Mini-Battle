@@ -8,19 +8,3 @@ int Utils::randomNum(int min, int max) {
     std::uniform_int_distribution rand {min, max}; //generates random number between min and max values
     return rand(mt);
 }
-
-int Utils::randomizeXp() {
-    return 0;
-}
-// randomizeDrop();
-int Utils::randomHeal() {
-    return 0;
-}
-/*
-int Utils::randomizeEnemyDmg() {
-    return 0;
-}
-int Utils::randomizeEnemyMove() {
-    return 0;
-}
-    */

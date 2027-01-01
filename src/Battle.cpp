@@ -158,7 +158,7 @@ void Battle::enemyAttack(Player* player, Enemy* enemy) {
 }
 
 void Battle::runBattle(Player* player, Enemy* enemy) {
-    maxRange = player->getLevel() > 20 ? 5 : (player->getLevel() / 5) + 1;
+    Battle::updatePlayerStats(player);
     choice = 0;
     std::cout << "Battle has begun!" << std::endl;
     while (((player->getHealth() > 0) && (enemy->getHealth()) > 0) && choice != 4) {
@@ -189,8 +189,34 @@ void Battle::runBattle(Player* player, Enemy* enemy) {
                 player->getInventory()[s] = 1;
             }
         }
+        Battle::checkPlayerLevelUp(player);
     }
 }
+
+void Battle::updatePlayerStats(Player* player) {
+    maxRange = player->getLevel() > 20 ? 5 : (player->getLevel() / 5) + 1;
+    if (player->getLevel() == 20) {
+        player->getMinDmg() = 10;
+        player->getMaxHealth() = 200;
+        player->getCritChance() = 5;
+    }
+    else {
+        player->getMinDmg() = 5 + player->getLevel() / 4; //minDmg between 5-10
+        player->getMaxHealth() = 100 + player->getLevel() * 5;
+        player->getCritChance() = 1 + player->getLevel() / 5;
+    }
+}
+
+void Battle::checkPlayerLevelUp(Player* player) {
+    if (player->getXp() >= player->getXpRequirement()) {
+        player->getLevel()++;
+        player->getXp() -= player->getXpRequirement();
+        player->getLevel() >= 20 ? player->getXpRequirement() = 500 : player->getXpRequirement() = 100 + player->getLevel() * 20;
+        std::cout << player->getName() << " leveled up to level " << player->getLevel() << "!" << std::endl;
+    }
+    std::cout << "Xp to next level: " << player->getXpRequirement() - player->getXp() << std::endl;
+}
+
 /*
     Add drops & exp - EnemyDrops()
     Tell player if level up - utils/player checkLevelUp()

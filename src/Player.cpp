@@ -2,17 +2,13 @@
 #include <iostream>
 
 Player::Player(const std::string name)
-    : name(name), health(100), maxHealth(100), minDmg(5), maxDmg(20), strengthBonus(1.0), level(1), xp(0), attackDmg(5), 
+    : name(name), health(100), maxHealth(100), minDmg(5), strengthBonus(1.0), critChance(1), level(0), xp(0), nextXpRequirement(100), attackDmg(5), 
     inventory({{"Health I", 0}, {"Health II", 2}, {"Strength I", 1}, {"Strength II", 0}}) {
         // std::cout << name << " created!" << std::endl;
     }
 
 Player::~Player() {
     std::cout << name << " has been defeated!" << std::endl;
-}
-
-void Player::healSelf() {
-    std::cout << "Healed " << name << "!" << std::endl;
 }
 
 std::string& Player::getName() {
@@ -35,16 +31,16 @@ int& Player::getXp() {
     return xp;
 }
 
+int& Player::getXpRequirement() {
+    return nextXpRequirement;
+}
+
 int& Player::getDmg() {
     return attackDmg;
 }
 
 int& Player::getMinDmg() {
     return minDmg;
-}
-
-int& Player::getMaxDmg() {
-    return maxDmg;
 }
 
 int& Player::getCritChance() {
